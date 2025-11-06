@@ -199,13 +199,13 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-blue-400">
       <Navbar />
       
       <div className="pt-24 pb-16">
         <div className="container mx-auto px-6">
           <div className="flex justify-between items-center mb-8">
-            <h1 className="text-5xl font-bold bg-gradient-gold bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold bg-white bg-clip-text text-transparent">
               Admin Dashboard
             </h1>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -215,7 +215,7 @@ export default function Admin() {
                   Add Car
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-2xl bg-card">
+              <DialogContent className="max-w-2xl bg-blue-600">
                 <DialogHeader>
                   <DialogTitle className="text-2xl">
                     {editingCar ? "Edit Car" : "Add New Car"}
@@ -224,7 +224,7 @@ export default function Admin() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="name">Name *</Label>
+                      <Label htmlFor="name">Name </Label>
                       <Input
                         id="name"
                         value={formData.name}
@@ -283,7 +283,7 @@ export default function Admin() {
                         placeholder="https://example.com/car.jpg (optional)"
                         value={formData.image_url}
                         onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                        className="bg-input border-border"
+                        className="bg-white border-border"
                       />
                     </div>
                   </div>
@@ -343,7 +343,7 @@ export default function Admin() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {cars?.map((car) => (
-                <Card key={car.id} className="bg-card border-border">
+                <Card key={car.id} className="bg-blue-950 border-border">
                   <CardHeader>
                     <CardTitle className="flex justify-between items-start">
                       <div>

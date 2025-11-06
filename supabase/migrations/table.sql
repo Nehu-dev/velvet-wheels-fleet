@@ -1,10 +1,10 @@
--- Create enum for car segments
+-- Car types
 CREATE TYPE car_segment AS ENUM ('sedan', 'suv', 'sports', 'exotic');
 
--- Create enum for user roles
+-- Roles
 CREATE TYPE app_role AS ENUM ('admin', 'customer');
 
--- Create profiles table
+-- Profile table
 CREATE TABLE public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE public.profiles (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Create user_roles table (security best practice - separate from profiles)
+--Customer table
 CREATE TABLE public.user_roles (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -22,7 +22,7 @@ CREATE TABLE public.user_roles (
   UNIQUE(user_id, role)
 );
 
--- Create cars table
+-- Car table
 CREATE TABLE public.cars (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE public.cars (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Create cart_items table
+-- Car items table
 CREATE TABLE public.cart_items (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -47,11 +47,16 @@ CREATE TABLE public.cart_items (
   rental_days INTEGER NOT NULL DEFAULT 1,
   start_date DATE NOT NULL,
   end_date DATE NOT NULL,
+  pickup_time TIMESTAMPTZ,
+  return_time TIMESTAMPTZ,
+  pickup_location TEXT,
+  return_location TEXT,
+  phone_number TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE(user_id, car_id)
 );
 
--- Create orders table
+-- Order table
 CREATE TABLE public.orders (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -60,7 +65,7 @@ CREATE TABLE public.orders (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Create order_items table
+-- Order items table
 CREATE TABLE public.order_items (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   order_id UUID NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
@@ -73,7 +78,7 @@ CREATE TABLE public.order_items (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Enable RLS on all tables
+-- Security for tables
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cars ENABLE ROW LEVEL SECURITY;
@@ -81,7 +86,7 @@ ALTER TABLE public.cart_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
 
--- Create security definer function to check roles
+-- Check roles
 CREATE OR REPLACE FUNCTION public.has_role(_user_id UUID, _role app_role)
 RETURNS BOOLEAN
 LANGUAGE SQL
@@ -97,7 +102,7 @@ AS $$
   )
 $$;
 
--- RLS Policies for profiles
+-- Rules and regulations
 CREATE POLICY "Users can view their own profile"
   ON public.profiles FOR SELECT
   USING (auth.uid() = id);
@@ -106,12 +111,12 @@ CREATE POLICY "Users can update their own profile"
   ON public.profiles FOR UPDATE
   USING (auth.uid() = id);
 
--- RLS Policies for user_roles
+-- Customer rules
 CREATE POLICY "Users can view their own roles"
   ON public.user_roles FOR SELECT
   USING (auth.uid() = user_id);
 
--- RLS Policies for cars
+-- Rules for cars
 CREATE POLICY "Anyone can view available cars"
   ON public.cars FOR SELECT
   USING (true);
@@ -128,7 +133,7 @@ CREATE POLICY "Admins can delete cars"
   ON public.cars FOR DELETE
   USING (public.has_role(auth.uid(), 'admin'));
 
--- RLS Policies for cart_items
+-- Rules for car items
 CREATE POLICY "Users can view their own cart items"
   ON public.cart_items FOR SELECT
   USING (auth.uid() = user_id);
@@ -145,7 +150,7 @@ CREATE POLICY "Users can delete their own cart items"
   ON public.cart_items FOR DELETE
   USING (auth.uid() = user_id);
 
--- RLS Policies for orders
+-- Rlues for orders
 CREATE POLICY "Users can view their own orders"
   ON public.orders FOR SELECT
   USING (auth.uid() = user_id);
@@ -158,7 +163,7 @@ CREATE POLICY "Admins can view all orders"
   ON public.orders FOR SELECT
   USING (public.has_role(auth.uid(), 'admin'));
 
--- RLS Policies for order_items
+-- Rlue for order items
 CREATE POLICY "Users can view their own order items"
   ON public.order_items FOR SELECT
   USING (
@@ -183,7 +188,7 @@ CREATE POLICY "Admins can view all order items"
   ON public.order_items FOR SELECT
   USING (public.has_role(auth.uid(), 'admin'));
 
--- Function to handle new user signup
+-- Function handler
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -198,7 +203,7 @@ BEGIN
     COALESCE(NEW.raw_user_meta_data->>'full_name', '')
   );
   
-  -- Assign customer role by default
+  -- Customer role
   INSERT INTO public.user_roles (user_id, role)
   VALUES (NEW.id, 'customer');
   
@@ -206,12 +211,12 @@ BEGIN
 END;
 $$;
 
--- Trigger to create profile on user signup
+-- User trigger 
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
--- Function to update updated_at timestamp
+-- Updated at timestamp
 CREATE OR REPLACE FUNCTION public.update_updated_at_column()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -222,7 +227,7 @@ BEGIN
 END;
 $$;
 
--- Triggers for updated_at
+-- Triggers updated at
 CREATE TRIGGER update_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

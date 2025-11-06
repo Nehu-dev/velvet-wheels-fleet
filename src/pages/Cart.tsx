@@ -123,19 +123,19 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-blue-400">
       <Navbar />
       
       <div className="pt-24 pb-16">
         <div className="container mx-auto px-6">
-          <h1 className="text-5xl font-bold mb-8 bg-gradient-gold bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold mb-8 bg-white bg-clip-text text-transparent">
             Your Cart
           </h1>
 
           {!cartItems || cartItems.length === 0 ? (
-            <Card className="bg-card border-border">
+            <Card className="bg-blue-900 border-border">
               <CardContent className="p-12 text-center">
-                <p className="text-xl text-muted-foreground mb-6">Your cart is empty</p>
+                <p className="text-xl text-white mb-6">Your cart is empty</p>
                 <Button 
                   onClick={() => navigate("/cars")}
                   className="bg-gradient-gold hover:opacity-90"
@@ -148,7 +148,7 @@ export default function Cart() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-4">
                 {cartItems.map((item) => (
-                  <Card key={item.id} className="bg-card border-border">
+                  <Card key={item.id} className="bg-blue-950 border-border">
                     <CardContent className="p-6">
                       <div className="flex gap-6">
                         {item.cars.image_url && (
@@ -176,13 +176,13 @@ export default function Cart() {
                             </div>
                             <div>
                               <span className="text-muted-foreground">Price/day: </span>
-                              <span className="font-semibold">${item.cars.price_per_day}</span>
+                              <span className="font-semibold">₹{item.cars.price_per_day}</span>
                             </div>
                           </div>
                         </div>
                         <div className="flex flex-col items-end justify-between">
                           <p className="text-2xl font-bold text-primary">
-                            ${(item.rental_days * Number(item.cars.price_per_day)).toFixed(2)}
+                            ₹{(item.rental_days * Number(item.cars.price_per_day)).toFixed(2)}
                           </p>
                           <Button
                             variant="destructive"
@@ -199,18 +199,18 @@ export default function Cart() {
               </div>
 
               <div className="lg:col-span-1">
-                <Card className="bg-card border-border sticky top-24">
+                <Card className="bg-blue-950 border-border sticky top-24">
                   <CardHeader>
                     <CardTitle>Order Summary</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex justify-between text-lg">
                       <span className="text-muted-foreground">Subtotal:</span>
-                      <span className="font-semibold">${totalAmount.toFixed(2)}</span>
+                      <span className="font-semibold">₹{totalAmount.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-lg border-t border-border pt-4">
                       <span className="font-bold">Total:</span>
-                      <span className="text-3xl font-bold text-primary">${totalAmount.toFixed(2)}</span>
+                      <span className="text-3xl font-bold text-primary">₹{totalAmount.toFixed(2)}</span>
                     </div>
                     <Button 
                       onClick={() => checkoutMutation.mutate()}

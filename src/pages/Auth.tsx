@@ -71,13 +71,13 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-6">
-      <Card className="w-full max-w-md bg-card/50 backdrop-blur-lg border-border shadow-luxury">
+    <div className="min-h-screen flex items-center justify-center bg-blue-200 p-6">
+      <Card className="w-full max-w-md bg-white  border-border shadow-luxury">
         <CardHeader>
-          <CardTitle className="text-3xl font-bold bg-gradient-gold bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-bold bg-blue-700 bg-clip-text text-transparent">
             {isLogin ? "Welcome Back" : "Join LUXE MOTORS"}
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
+          <CardDescription className="text-black">
             {isLogin ? "Sign in to your account" : "Create your account to get started"}
           </CardDescription>
         </CardHeader>

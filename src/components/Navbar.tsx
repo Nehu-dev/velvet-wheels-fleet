@@ -59,13 +59,13 @@ export const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-2xl font-bold bg-gradient-gold bg-clip-text text-transparent">
-            LUXE MOTORS
+          <Link to="/" className="text-2xl font-bold bg-blue-800 bg-clip-text text-transparent">
+            ROYAL RIDES
           </Link>
 
           <div className="flex items-center gap-6">
             <Link to="/cars">
-              <Button variant="ghost" className="text-foreground hover:text-primary">
+              <Button variant="ghost" className="text-foreground">
                 Our Fleet
               </Button>
             </Link>
@@ -74,7 +74,7 @@ export const Navbar = () => {
               <>
                 {isAdmin && (
                   <Link to="/admin">
-                    <Button variant="ghost" className="text-foreground hover:text-primary">
+                    <Button variant="ghost" className="text-foreground">
                       Admin
                     </Button>
                   </Link>

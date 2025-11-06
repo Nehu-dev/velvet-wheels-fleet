@@ -10,6 +10,8 @@ All colors MUST be HSL.
   :root {
     --background: 0 0% 4%;
     --foreground: 0 0% 98%;
+    --background: 210 40% 96.1%;
+    --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 6%;
     --card-foreground: 0 0% 98%;
@@ -78,12 +80,3 @@ All colors MUST be HSL.
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
-}

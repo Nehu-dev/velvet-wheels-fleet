@@ -29,22 +29,23 @@ export default function Cars() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-blue-200">
+      
       <Navbar />
       
       <div className="pt-24 pb-16">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12 animate-fade-in">
-            <h1 className="text-5xl font-bold mb-4 bg-gradient-gold bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold mb-4 bg-blue-900 bg-clip-text text-transparent">
               Our Exclusive Fleet
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-black max-w-2xl mx-auto">
               Experience automotive excellence with our curated selection of luxury vehicles
             </p>
           </div>
 
           <Tabs value={selectedSegment} onValueChange={setSelectedSegment} className="mb-12">
-            <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-5 bg-secondary">
+            <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-5 bg-blue-700">
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="sedan">Sedan</TabsTrigger>
               <TabsTrigger value="suv">SUV</TabsTrigger>
@@ -70,7 +71,7 @@ export default function Cars() {
               {cars?.map((car, index) => (
                 <Card 
                   key={car.id} 
-                  className="group bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-gold cursor-pointer overflow-hidden"
+                  className="group bg-blue-950 border-border hover:border-primary/50 transition-all duration-300 hover:shadow-gold cursor-pointer overflow-hidden"
                   style={{ animationDelay: `${index * 100}ms` }}
                   onClick={() => navigate(`/cars/${car.id}`)}
                 >
@@ -82,7 +83,7 @@ export default function Cars() {
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                     )}
-                    <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                    <Badge className="absolute top-4 right-4 bg-white text-primary-foreground">
                       {car.segment.toUpperCase()}
                     </Badge>
                   </div>
@@ -120,12 +121,12 @@ export default function Cars() {
                     
                     <div className="flex items-center justify-between pt-4 border-t border-border">
                       <div>
-                        <span className="text-3xl font-bold text-primary">
-                          ${car.price_per_day}
+                        <span className="text-3xl font-bold text-white">
+                          ₹{car.price_per_day}
                         </span>
                         <span className="text-sm text-muted-foreground">/day</span>
                       </div>
-                      <Button className="bg-gradient-gold hover:opacity-90">
+                      <Button className="bg-white hover:opacity-90">
                         View Details
                       </Button>
                     </div>
